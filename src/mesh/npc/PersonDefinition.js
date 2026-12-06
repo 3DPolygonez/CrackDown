@@ -24,6 +24,7 @@ export class PersonDefinition {
         this.headPositionY = properties.headPositionY || 30;
         this.headPositionZ = properties.headPositionZ || 2;
         this.headVisorColour = properties.headVisorColour || "#0094FF";
+        this.headVisorTransparency = properties.headVisorTransparency || 0.375;
 
         this.faceWidth = properties.faceWidth || 10;
         this.faceHeight = properties.faceHeight || 10;
@@ -93,7 +94,7 @@ export class PersonDefinition {
         this.leftLegPositionZ = properties.leftLegPositionZ || 0;
         this.leftLegPositionX = properties.leftLegPositionX || 5;
 
-        this.detectionStateHeight = properties.detectionStateHeight || 40;
+        this.detectionStateHeight = properties.detectionStateHeight || 50;
 
         this.scale = properties.scale || 0.025;
     }

@@ -92,6 +92,9 @@ export class BuildingBlock {
         this.group.position.x = x;
         this.group.position.z = z;
     }
+    get3DObject(){
+        return this.group;
+    }
     update(delta) {
 
     }

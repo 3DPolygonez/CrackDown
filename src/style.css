@@ -85,10 +85,10 @@ label {
   color: #ffffff;
   white-space: nowrap;
 }
-#swipe-zone {
+#swipe-zone-camera {
   position: absolute;
   bottom: 1em;
-  left: calc(50% - 4em);
+  left: calc(1em);
   background-color: rgba(255, 255, 255, 0.25);
   border: solid 1px rgba(255, 255, 255, 0.5);
   height: 8em;
@@ -98,7 +98,20 @@ label {
   border-radius: 4em;
   filter: drop-shadow(4px 4px 8px rgba(0, 0, 0 , 0.5))
 }
-#camera-knob {
+#swipe-zone-movement {
+  position: absolute;
+  bottom: 1em;
+  right: calc(1em);
+  background-color: rgba(255, 255, 255, 0.25);
+  border: solid 1px rgba(255, 255, 255, 0.5);
+  height: 8em;
+  line-height: 8em;
+  width: 8em;
+  text-align: center;
+  border-radius: 4em;
+  filter: drop-shadow(4px 4px 8px rgba(0, 0, 0 , 0.5))
+}
+.swipe-knob {
   position: relative;
   left: calc(50% - 1em);
   top: calc(50% - 1em);

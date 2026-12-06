@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { PersonDefinition } from './PersonDefinition.js';
 import { LegIdleAnimation } from '../../entities/animations/person/legs/LegIdleAnimation.js';
 import { LegMovingAnimation } from '../../entities/animations/person/legs/LegsMovingAnimation.js';
 import { ArmIdleAnimation } from '../../entities/animations/person/arm/ArmIdleAnimation.js';
@@ -49,6 +48,7 @@ export class Person {
         ];
         chestTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const rightArmTextures = [
           textureLoader.load(definition.baseTexturePath + "/rightArm/right.png"),
@@ -60,6 +60,7 @@ export class Person {
         ];
         rightArmTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;  
         });
         const rightForeArmTextures = [
           textureLoader.load(definition.baseTexturePath + "/rightForeArm/right.png"),
@@ -71,6 +72,7 @@ export class Person {
         ];
         rightForeArmTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const rightHandTextures = [
           textureLoader.load(definition.baseTexturePath + "/rightHand/right.png"),
@@ -82,6 +84,7 @@ export class Person {
         ];
         rightHandTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const leftArmTextures = [
           textureLoader.load(definition.baseTexturePath + "/leftArm/right.png"),
@@ -93,6 +96,7 @@ export class Person {
         ];
         leftArmTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;  
         });
         const leftForeArmTextures = [
           textureLoader.load(definition.baseTexturePath + "/leftForeArm/right.png"),
@@ -104,6 +108,7 @@ export class Person {
         ];
         leftForeArmTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const leftHandTextures = [
           textureLoader.load(definition.baseTexturePath + "/leftHand/right.png"),
@@ -115,6 +120,7 @@ export class Person {
         ];
         leftHandTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const waistTextures = [
           textureLoader.load(definition.baseTexturePath + "/waist/right.png"),
@@ -126,6 +132,7 @@ export class Person {
         ];
         waistTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const rightLegTextures = [
           textureLoader.load(definition.baseTexturePath + "/rightLeg/right.png"),
@@ -137,6 +144,7 @@ export class Person {
         ];
         rightLegTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const leftLegTextures = [
           textureLoader.load(definition.baseTexturePath + "/leftLeg/right.png"),
@@ -148,6 +156,7 @@ export class Person {
         ];
         leftLegTextures.forEach(texture => {
           texture.colorSpace = THREE.SRGBColorSpace;
+          texture.magFilter = THREE.NearestFilter;
         });
         const faceMaterial = faceTextures.map(t => new THREE.MeshStandardMaterial({ map: t }));
         const chestMaterial = chestTextures.map(t => new THREE.MeshStandardMaterial({ map: t }));
@@ -192,7 +201,7 @@ export class Person {
             new THREE.MeshStandardMaterial({ 
               color: definition.headVisorColour,
               transparent: true, 
-              opacity: 0.375
+              opacity: definition.headVisorTransparency
             }));
         this.headVisor.position.y = definition.headPositionY - 4 - 1;
         this.headVisor.position.z = definition.headPositionZ + definition.headDepth / 4 + 0.5;
@@ -370,8 +379,16 @@ export class Person {
           }));
         this.detectionState.position.y = this.head.position.y + definition.detectionStateHeight;
         this.detectionState.receiveShadow = true;
-        this.detectionState.visible = false;
+        this.detectionState.visible = debugSystem.showNpcDetectionState;
         this.headGroup.add(this.detectionState);
+
+        //  for debugging purposes, add in an extra mesh to show the space underneath the person that is used for collision detection
+        // this.surface = new THREE.Mesh(
+        //   new THREE.BoxGeometry(
+        //     definition.leftArmWidth + definition.chestWidth + definition.rightArmWidth, 
+        //     1, 
+        //     definition.chestDepth), material);
+        // this.group.add(this.surface);
 
         this.group.add(this.headGroup);
         this.group.add(this.rightArmGroup);
@@ -380,6 +397,9 @@ export class Person {
         this.group.scale.x = definition.scale;
         this.group.scale.y = definition.scale;
         this.group.scale.z = definition.scale;
+
+        this.width = (definition.chestWidth + definition.leftArmWidth + definition.rightArmWidth) * definition.scale;
+        this.depth = (definition.chestDepth) * definition.scale;
     }
     update(delta, animationState, speed){
       const swingSpeed = this.maxSpeed * (this.maxSpeed <= 2 ? 4 : (this.maxSpeed <= 4 ? 3 : 2));
@@ -458,5 +478,12 @@ export class Person {
         new BackpackIdleAnimation(this),
         new GroupIdleAnimation(this)
       ];
+    }
+    getWorldFootprint(){
+      console.log("Enemy size and position: ", 
+        this.width, 
+        this.depth, 
+        this.group.position.x, 
+        this.group.position.z);
     }
 }

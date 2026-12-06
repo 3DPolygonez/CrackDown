@@ -28,7 +28,6 @@ export class EnemySystem {
 
     this.spawnEnemy();
   }
-
   update(delta) {
     this.spawnTimer -= delta;
 
@@ -39,9 +38,9 @@ export class EnemySystem {
 
     for (const enemy of this.enemies) {
       enemy.update(delta);
+      enemy.mesh.getWorldFootprint();
     }
   }
-
   die(enemy) {
     const blast = new Blast(
       enemy.mesh.group.position.clone(),
@@ -51,7 +50,6 @@ export class EnemySystem {
     this.scene.remove(enemy.mesh.group);
     this.enemies.splice(this.enemies.indexOf(enemy), 1);
   }
-
   spawnEnemy() {
     const spawnPositions = [];
     if (!this.designMode) {

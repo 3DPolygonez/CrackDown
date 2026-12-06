@@ -2,10 +2,14 @@ export class Input {
   #lastKey;
   constructor(onChange = null) {
     this.keys = {};
-    this.swipeStartX = 0;
-    this.swipeStartY = 0;
-    this.swipeEndX = 0;
-    this.swipeEndY = 0;
+    this.swipeCameraStartX = 0;
+    this.swipeCameraStartY = 0;
+    this.swipeCameraEndX = 0;
+    this.swipeCameraEndY = 0;
+    this.swipeMovementStartX = 0;
+    this.swipeMovementStartY = 0;
+    this.swipeMovementEndX = 0;
+    this.swipeMovementEndY = 0;
     this.swipeThreshold = 10;// Minimum distance in pixels to be considered a swipe 
     this.onChange = onChange;
     window.addEventListener('keydown', (e) => {
@@ -168,29 +172,56 @@ export class Input {
         this.changeCharacter("Action");
       })
     }
-    const tracker = document.getElementById('swipe-zone');
-    if (tracker){
-      tracker.addEventListener('touchstart', (e) => {
-        this.swipeStartX = e.touches[0].clientX;
-        this.swipeStartY = e.touches[0].clientY;
+    const trackerCamera = document.getElementById('swipe-zone-camera');
+    if (trackerCamera){
+      trackerCamera.addEventListener('touchstart', (e) => {
+        this.swipeCameraStartX = e.touches[0].clientX;
+        this.swipeCameraStartY = e.touches[0].clientY;
         let transform = `translate(0px, 0px)`;
         document.getElementById("camera-knob").style.transform = transform;
       }, { passive: true });
 
-      tracker.addEventListener('touchmove', (e) => {
-        this.swipeEndX = e.changedTouches[0].clientX;
-        this.swipeEndY = e.changedTouches[0].clientY;
-        this.handleVerticalSwipe();
-        let transform = `translate(${this.swipeEndX - this.swipeStartX}px, ${this.swipeEndY - this.swipeStartY}px)`;
+      trackerCamera.addEventListener('touchmove', (e) => {
+        this.swipeCameraEndX = e.changedTouches[0].clientX;
+        this.swipeCameraEndY = e.changedTouches[0].clientY;
+        this.handleVerticalSwipeCamera();
+        let transform = `translate(${this.swipeCameraEndX - this.swipeCameraStartX}px, ${this.swipeCameraEndY - this.swipeCameraStartY}px)`;
         document.getElementById("camera-knob").style.transform = transform;
       }, { passive: true });
 
-      tracker.addEventListener('touchend', (e) => {
+      trackerCamera.addEventListener('touchend', (e) => {
         this.keys["Digit3"] = false;
         this.keys["Digit4"] = false;
-        this.handleHorizontalSwipe();
+        this.handleHorizontalSwipeCamera();
         let transform = `translate(0px, 0px)`;
         document.getElementById("camera-knob").style.transform = transform;
+      }, { passive: true });
+    }
+    const trackerMovement = document.getElementById('swipe-zone-movement');
+    if (trackerMovement){
+      trackerMovement.addEventListener('touchstart', (e) => {
+        this.swipeMovementStartX = e.touches[0].clientX;
+        this.swipeMovementStartY = e.touches[0].clientY;
+        let transform = `translate(0px, 0px)`;
+        document.getElementById("movement-knob").style.transform = transform;
+      }, { passive: true });
+
+      trackerMovement.addEventListener('touchmove', (e) => {
+        this.swipeMovementEndX = e.changedTouches[0].clientX;
+        this.swipeMovementEndY = e.changedTouches[0].clientY;
+        this.handleVerticalSwipeMovement();
+        this.handleHorizontalSwipeMovement();
+        let transform = `translate(${this.swipeMovementEndX - this.swipeMovementStartX}px, ${this.swipeMovementEndY - this.swipeMovementStartY}px)`;
+        document.getElementById("movement-knob").style.transform = transform;
+      }, { passive: true });
+
+      trackerMovement.addEventListener('touchend', (e) => {
+        this.keys["ArrowUp"] = false;
+        this.keys["ArrowDown"] = false;
+        this.keys["ArrowLeft"] = false;
+        this.keys["ArrowRight"] = false;
+        let transform = `translate(0px, 0px)`;
+        document.getElementById("movement-knob").style.transform = transform;
       }, { passive: true });
     }
   }
@@ -240,9 +271,9 @@ export class Input {
   update(delta){
     this.clearLastKey();
   }
-  handleVerticalSwipe() {
-    const diffX = this.swipeEndX - this.swipeStartX;
-    const diffY = this.swipeEndY - this.swipeStartY;
+  handleVerticalSwipeCamera() {
+    const diffX = this.swipeCameraEndX - this.swipeCameraStartX;
+    const diffY = this.swipeCameraEndY - this.swipeCameraStartY;
 
     // Determine if horizontal or vertical movement was greater
     if (Math.abs(diffX) < Math.abs(diffY)) {
@@ -255,9 +286,9 @@ export class Input {
       }
     }
   }
-  handleHorizontalSwipe() {
-    const diffX = this.swipeEndX - this.swipeStartX;
-    const diffY = this.swipeEndY - this.swipeStartY;
+  handleHorizontalSwipeCamera() {
+    const diffX = this.swipeCameraEndX - this.swipeCameraStartX;
+    const diffY = this.swipeCameraEndY - this.swipeCameraStartY;
 
     // Determine if horizontal or vertical movement was greater
     if (Math.abs(diffX) > Math.abs(diffY)) {
@@ -266,6 +297,40 @@ export class Input {
           this.#lastKey = "Digit1";
         } else {
           this.#lastKey = "Digit2";
+        }
+      }
+    }
+  }
+  handleVerticalSwipeMovement() {
+    const diffX = this.swipeMovementEndX - this.swipeMovementStartX;
+    const diffY = this.swipeMovementEndY - this.swipeMovementStartY;
+
+    // Determine if horizontal or vertical movement was greater
+    if (Math.abs(diffX) < Math.abs(diffY)) {
+      if (Math.abs(diffY) > this.swipeThreshold) {
+        if (diffY > 0) {
+          this.keys["ArrowDown"] = true;
+          this.keys["ArrowUp"] = false;
+        } else {
+          this.keys["ArrowUp"] = true;
+          this.keys["ArrowDown"] = false;
+        }
+      }
+    }
+  }
+  handleHorizontalSwipeMovement() {
+    const diffX = this.swipeMovementEndX - this.swipeMovementStartX;
+    const diffY = this.swipeMovementEndY - this.swipeMovementStartY;
+
+    // Determine if horizontal or vertical movement was greater
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      if (Math.abs(diffX) > this.swipeThreshold) {
+        if (diffX > 0) {
+          this.keys["ArrowRight"] = true;
+          this.keys["ArrowLeft"] = false;
+        } else {
+          this.keys["ArrowLeft"] = true;
+          this.keys["ArrowRight"] = false;
         }
       }
     }

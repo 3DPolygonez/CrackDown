@@ -139,6 +139,23 @@ export class Game {
             -20, -19, 
             1, 1, 38),
 
+        new Wall(
+            "Step 4", 
+            -1, -15, 
+            1, 1, 1),
+        new Wall(
+            "Step 3", 
+            -1, -14, 
+            1, 0.75, 1),
+        new Wall(
+            "Step 2", 
+            -1, -13, 
+            1, 0.5, 1),
+        new Wall(
+            "Step 1", 
+            -1, -12, 
+            1, 0.25, 1),
+
         new Room(
             "main room TR", 
             5, -15, 

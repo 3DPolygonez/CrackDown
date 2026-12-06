@@ -3,6 +3,7 @@ export class DebugSystem{
         this.showNpcFov = false;
         this.debugNodeSystemPath = false;
         this.showNpcAxisHelper = false;
+        this.showNpcDetectionState = true;
     }
     log(message, display){
         if (display){

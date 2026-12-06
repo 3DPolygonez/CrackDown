@@ -11,7 +11,8 @@ export class Soldier extends Person {
                 baseTexturePath: "./resources/textures/person/soldier",
                 includeHead: true,
                 includeBackpack: true,
-                headVisorColour: "#005108",
+                headVisorColour: "#000000",
+                headVisorTransparency: 0.25,
                 ...definition
             }));
         this.name = "Soldier";
