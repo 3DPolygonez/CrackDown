@@ -175,7 +175,6 @@ export class Input {
     const trackerCamera = document.getElementById('swipe-zone-camera');
     if (trackerCamera){
       trackerCamera.addEventListener('touchstart', (e) => {
-        e.preventDefault();
         this.swipeCameraStartX = e.touches[0].clientX;
         this.swipeCameraStartY = e.touches[0].clientY;
         let transform = `translate(0px, 0px)`;
@@ -183,7 +182,6 @@ export class Input {
       }, { passive: false });
 
       trackerCamera.addEventListener('touchmove', (e) => {
-        e.preventDefault();
         this.swipeCameraEndX = e.changedTouches[0].clientX;
         this.swipeCameraEndY = e.changedTouches[0].clientY;
         this.handleVerticalSwipeCamera();
@@ -192,7 +190,6 @@ export class Input {
       }, { passive: false });
 
       trackerCamera.addEventListener('touchend', (e) => {
-        e.preventDefault();
         this.keys["Digit3"] = false;
         this.keys["Digit4"] = false;
         this.handleHorizontalSwipeCamera();
@@ -203,7 +200,6 @@ export class Input {
     const trackerMovement = document.getElementById('swipe-zone-movement');
     if (trackerMovement){
       trackerMovement.addEventListener('touchstart', (e) => {
-        e.preventDefault();
         this.swipeMovementStartX = e.touches[0].clientX;
         this.swipeMovementStartY = e.touches[0].clientY;
         let transform = `translate(0px, 0px)`;
@@ -211,7 +207,6 @@ export class Input {
       }, { passive: false });
 
       trackerMovement.addEventListener('touchmove', (e) => {
-        e.preventDefault();
         this.swipeMovementEndX = e.changedTouches[0].clientX;
         this.swipeMovementEndY = e.changedTouches[0].clientY;
         this.handleVerticalSwipeMovement();
@@ -221,7 +216,6 @@ export class Input {
       }, { passive: false });
 
       trackerMovement.addEventListener('touchend', (e) => {
-        e.preventDefault();
         this.keys["ArrowUp"] = false;
         this.keys["ArrowDown"] = false;
         this.keys["ArrowLeft"] = false;
