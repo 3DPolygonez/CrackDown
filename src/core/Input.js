@@ -179,7 +179,7 @@ export class Input {
         this.swipeCameraStartY = e.touches[0].clientY;
         let transform = `translate(0px, 0px)`;
         document.getElementById("camera-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
 
       trackerCamera.addEventListener('touchmove', (e) => {
         this.swipeCameraEndX = e.changedTouches[0].clientX;
@@ -187,7 +187,7 @@ export class Input {
         this.handleVerticalSwipeCamera();
         let transform = `translate(${this.swipeCameraEndX - this.swipeCameraStartX}px, ${this.swipeCameraEndY - this.swipeCameraStartY}px)`;
         document.getElementById("camera-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
 
       trackerCamera.addEventListener('touchend', (e) => {
         this.keys["Digit3"] = false;
@@ -195,7 +195,7 @@ export class Input {
         this.handleHorizontalSwipeCamera();
         let transform = `translate(0px, 0px)`;
         document.getElementById("camera-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
     }
     const trackerMovement = document.getElementById('swipe-zone-movement');
     if (trackerMovement){
@@ -204,7 +204,7 @@ export class Input {
         this.swipeMovementStartY = e.touches[0].clientY;
         let transform = `translate(0px, 0px)`;
         document.getElementById("movement-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
 
       trackerMovement.addEventListener('touchmove', (e) => {
         this.swipeMovementEndX = e.changedTouches[0].clientX;
@@ -213,7 +213,7 @@ export class Input {
         this.handleHorizontalSwipeMovement();
         let transform = `translate(${this.swipeMovementEndX - this.swipeMovementStartX}px, ${this.swipeMovementEndY - this.swipeMovementStartY}px)`;
         document.getElementById("movement-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
 
       trackerMovement.addEventListener('touchend', (e) => {
         this.keys["ArrowUp"] = false;
@@ -222,7 +222,7 @@ export class Input {
         this.keys["ArrowRight"] = false;
         let transform = `translate(0px, 0px)`;
         document.getElementById("movement-knob").style.transform = transform;
-      }, { passive: true });
+      }, { passive: false });
     }
   }
   changeCharacter(element){
