@@ -117,7 +117,7 @@ export class Game {
         new Wall(
             "mid horiz window", 
             -15, 0, 
-            30, 1, 1),
+            30, 2, 1),
         new Wall(
             "mid vert wall", 
             0, -15, 
@@ -191,19 +191,19 @@ export class Game {
         new Room(
             "main room corner", 
             -15, -15, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -15, -6, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -6, -15, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -6, -6, 
-            1, 20, 1, false),
+            1, 1, 1, false),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
@@ -243,9 +243,7 @@ export class Game {
       this.renderer,
       this.input,
       this.player1.get3DObject(),
-      15,
-      1,
-      200);
+      15);
 
     //  configure floor
     const textureLoader = new THREE.TextureLoader();

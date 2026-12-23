@@ -165,7 +165,7 @@ export class Enemy {
     nodeSystem.setNodeCosts();
     nodeSystem.autoSearch();
     if (document.getElementById('console-container')){
-      document.getElementById('console-container').innerText = "debug route\n" + nodeSystem.drawNodes();
+      document.getElementById('console-container').innerText = nodeSystem.drawNodes();
     }
     this.waypointManager.setPriorityWaypoints(nodeSystem.getSimplifiedPathWaypoints()); 
     this.useObject(player);

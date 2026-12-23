@@ -101,9 +101,9 @@ export class EnemySystem {
           new Engineer(this.debugSystem, this.maxSpeed), 
           new OfficeWorker(this.debugSystem, this.maxSpeed), 
           new Soldier(this.debugSystem, this.maxSpeed), 
-          new Security(this.debugSystem, this.maxSpeed),
+          new Security(this.debugSystem, 6),
           new Scientist(this.debugSystem, this.maxSpeed)
-        ][Math.floor(Math.random() * 5)]);
+        ][this.maxEnemies == 1 ? 3 : Math.floor(Math.random() * 5)]);
     enemy.setBaseSpeed(this.designMode ? 4 : [2, 4, 6][Math.floor(Math.random() * 3)]);
 
     if (!this.designMode){

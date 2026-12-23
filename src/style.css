@@ -24,9 +24,10 @@ canvas {
 #console-container{
   position: fixed;
   text-align: right;
-  bottom: 0;
-  right: 0;
-  font-size: 0.1em;
+  bottom: 5em;
+  left: 5em;
+  font-size: 2.5px;
+  
 }
 
 #cam-container {

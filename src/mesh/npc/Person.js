@@ -480,10 +480,10 @@ export class Person {
       ];
     }
     getWorldFootprint(){
-      console.log("Enemy size and position: ", 
-        this.width, 
-        this.depth, 
-        this.group.position.x, 
-        this.group.position.z);
+      // console.log("Enemy size and position: ", 
+      //   this.width, 
+      //   this.depth, 
+      //   this.group.position.x, 
+      //   this.group.position.z);
     }
 }

@@ -145,6 +145,10 @@ export class Character {
       4,
       1.5,
       4);
+    this.enemySystem.enemies[0].setMesh(
+      new Engineer(
+          this.debugSystem, 
+          this.enemySystem.enemies[0].maxSpeed));
 
     //  configure floor
     const floor = new THREE.Mesh(
@@ -181,7 +185,7 @@ export class Character {
       if (this.cameraEnemyTarget > this.enemySystem.enemies.length){
         this.cameraEnemyTarget = 0;
       }
-      this.cameraSystem.target = this.enemySystem.enemies[this.cameraEnemyTarget].mesh.group;
+      this.cameraSystem.target = this.enemySystem.enemies[this.cameraEnemyTarget].get3DObject();
     }
 
     //  update all game components
@@ -193,7 +197,7 @@ export class Character {
     this.collisionSystem.update(delta);
     this.visionSystem.update(delta);
     this.cameraSystem.update(delta);
-    this.input.update(delta)
+    this.input.update(delta);
 
     //  render all output
     this.renderer.render(this.scene, this.cameraSystem.camera);

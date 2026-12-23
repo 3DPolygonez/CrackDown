@@ -117,14 +117,6 @@ export class Path {
       40,
       [
         new Wall(
-            "mid horiz window", 
-            -15, 0, 
-            30, 1, 1),
-        new Wall(
-            "mid vert wall", 
-            0, -15, 
-            1, 1, 30),
-        new Wall(
             "top wall", 
             -20, -20, 
             40, 1, 1),
@@ -144,15 +136,15 @@ export class Path {
         new Room(
             "main room TR", 
             5, -15, 
-            10, 10, 10),
+            10, 2, 10),
         new Room(
             "main room BL", 
             -15, 5, 
-            10, 4, 10),
+            10, 2, 10),
         new Room(
             "main room BR", 
             5, 5, 
-            10, 3, 10),
+            10, 2, 10),
         new Grass(
             "grass garden", 
             -14, -15, 
@@ -176,19 +168,19 @@ export class Path {
         new Room(
             "main room corner", 
             -15, -15, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -15, -6, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -6, -15, 
-            1, 20, 1, false),
+            1, 1, 1, false),
         new Room(
             "main room corner", 
             -6, -6, 
-            1, 20, 1, false),
+            1, 1, 1, false),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
@@ -227,7 +219,7 @@ export class Path {
       },
       this.renderer,
       this.input,
-      this.player1.get3DObject(),
+      this.enemySystem.enemies[0].get3DObject(),
       15);
 
     //  configure floor
@@ -268,7 +260,14 @@ export class Path {
 
     if (this.input.lastKey() == 'KeyR'){
       let enemy = this.enemySystem.enemies[0];
-      enemy.fsm.transition('ENEMY_SPOTTED', { player: new Target(Math.floor(Math.random() * (this.environmentSystem.width)) - 20, 0, Math.floor(Math.random() * (this.environmentSystem.depth)) - 20) });
+      enemy.fsm.transition(
+        'ENEMY_SPOTTED', 
+        { 
+          player: new Target(
+            Math.floor(Math.random() * (this.environmentSystem.width)) - 20, 
+            0, 
+            Math.floor(Math.random() * (this.environmentSystem.depth)) - 20) 
+        });
     }
 
     //  update all game components

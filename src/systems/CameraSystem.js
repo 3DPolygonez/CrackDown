@@ -45,9 +45,7 @@ export class CameraSystem {
         });
     }
     update(delta) {
-        let cameraX = 0;
         let cameraY = this.#cameraDefaultYZ;
-        let cameraZ = 0;
         let cameraDiagonalOffset = 0;
         //  determine camera direction (prevCameraPosition and nextCameraPosition)
         let lastKey = this.input.lastKey();
@@ -69,10 +67,10 @@ export class CameraSystem {
         }
         //  determine zoom (cameraZoomIn and cameraZoomOut)
         if (this.input.isDown(this.controls.cameraZoomIn)){
-            this.#cameraDefaultYZ -= delta * 8;
+            this.#cameraDefaultYZ -= delta * this.cameraZoomAdjustment();
         }
         if (this.input.isDown(this.controls.cameraZoomOut)){
-            this.#cameraDefaultYZ += delta * 8;
+            this.#cameraDefaultYZ += delta * this.cameraZoomAdjustment();
         }
         //  capture bounds
         if (this.#cameraDefaultYZ < this.#minZoom){
@@ -127,31 +125,41 @@ export class CameraSystem {
                 break;
         }
         //  set the camera positions
-        if (Math.abs(this.camera.position.x - this.#cameraTargetX) > 0.5 || cameraPositionChanged){
+        if (Math.abs(this.camera.position.x - this.#cameraTargetX) > 0.25 || cameraPositionChanged){
             if (this.camera.position.x < this.#cameraTargetX){
-                this.camera.position.x += delta * 32;
+                this.camera.position.x += delta * this.cameraRotationAdjustment();
             }
             else if (this.camera.position.x > this.#cameraTargetX){
-                this.camera.position.x -= delta * 32;
+                this.camera.position.x -= delta * this.cameraRotationAdjustment();
             }
         }
         else{
             this.camera.position.x = this.#cameraTargetX;
         }
-        if (Math.abs(this.camera.position.z - this.#cameraTargetZ) > 0.5 || cameraPositionChanged){
+        if (Math.abs(this.camera.position.z - this.#cameraTargetZ) > 0.25 || cameraPositionChanged){
             if (this.camera.position.z < this.#cameraTargetZ){
-                this.camera.position.z += delta * 32;
+                this.camera.position.z += delta * this.cameraRotationAdjustment();
             }
             else if (this.camera.position.z > this.#cameraTargetZ){
-                this.camera.position.z -= delta * 32;
+                this.camera.position.z -= delta * this.cameraRotationAdjustment();
             }
         }
         else{
             this.camera.position.z = this.#cameraTargetZ;
         }
         this.camera.position.y = cameraY;
-        this.camera.lookAt(this.target.position);
+        this.camera.lookAt(
+            new THREE.Vector3(
+                this.target.position.x, 
+                0, 
+                this.target.position.z));
         this.distance = this.camera.position.distanceTo(this.target.position);
+    }
+    cameraRotationAdjustment(){
+        return 32 * (this.distance / 25);
+    }
+    cameraZoomAdjustment(){
+        return 16 * (this.distance / 50);
     }
     cameraRotationPosition(){
         return this.#cameraRotationPosition;
