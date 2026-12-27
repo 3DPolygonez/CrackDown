@@ -4,9 +4,6 @@ export class CameraSystem {
     #cameraRotationPosition;
     #cameraDefaultX;
     #cameraDefaultYZ;
-    #cameraTargetX;
-    #cameraTargetZ;
-    #cameraMovementSnapMultiplier;
     #minZoom;
     #maxZoom;
     constructor(
@@ -31,11 +28,7 @@ export class CameraSystem {
             window.innerWidth / window.innerHeight,
             0.1,
             1000);
-        this.camera.position.x = this.target.position.x;
-        this.camera.position.y = this.#cameraDefaultYZ;
-        this.camera.position.z = this.target.position.z + this.#cameraDefaultYZ;
-        this.#cameraTargetX = this.camera.position.x;
-        this.#cameraTargetZ = this.camera.position.z;
+        this.angle = 0;
 
         window.addEventListener('resize', () => {
             // Update camera aspect, projection matrix, and renderer size
@@ -80,74 +73,23 @@ export class CameraSystem {
             this.#cameraDefaultYZ = this.#maxZoom;
         }
 
-        /*
-            0 camera bottom pointing to top
-            1 camera bottom left pointing to top right
-            2 camera left pointing to right
-            3 camera top left pointing to bottom right
-            4 camera top pointing to bottom
-            5 camera top right pointing to bottom left
-            6 camera right pointing to left
-            7 camera bottom right pointing to top left
-        */
-        switch (this.#cameraRotationPosition){
-            case 0: // camera bottom pointing to top
-                this.#cameraTargetX = this.target.position.x;
-                this.#cameraTargetZ = this.target.position.z + this.#cameraDefaultYZ;
-                break;
-            case 1: // camera bottom left pointing to top right
-                this.#cameraTargetX = this.target.position.x - this.#cameraDefaultYZ + cameraDiagonalOffset;
-                this.#cameraTargetZ = this.target.position.z + this.#cameraDefaultYZ - cameraDiagonalOffset;
-                break;
-            case 2: // camera left pointing to right
-                this.#cameraTargetX = this.target.position.x - this.#cameraDefaultYZ;
-                this.#cameraTargetZ = this.target.position.z;
-                break;
-            case 3: // camera top left pointing to bottom right
-                this.#cameraTargetX = this.target.position.x - this.#cameraDefaultYZ + cameraDiagonalOffset;
-                this.#cameraTargetZ = this.target.position.z - this.#cameraDefaultYZ + cameraDiagonalOffset;
-                break;
-            case 4: // camera top pointing to bottom
-                this.#cameraTargetX = this.target.position.x;
-                this.#cameraTargetZ = this.target.position.z - this.#cameraDefaultYZ;
-                break;
-            case 5: // camera top right pointing to bottom left
-                this.#cameraTargetX = this.target.position.x + this.#cameraDefaultYZ - cameraDiagonalOffset;
-                this.#cameraTargetZ = this.target.position.z - this.#cameraDefaultYZ + cameraDiagonalOffset; 
-                break
-            case 6: // camera right pointing to left
-                this.#cameraTargetX = this.target.position.x + this.#cameraDefaultYZ;
-                this.#cameraTargetZ = this.target.position.z;
-                break;
-            case 7: // camera bottom right pointing to top left
-                this.#cameraTargetX = this.target.position.x + this.#cameraDefaultYZ - cameraDiagonalOffset;
-                this.#cameraTargetZ = this.target.position.z + this.#cameraDefaultYZ - cameraDiagonalOffset;
-                break;
+        //  set the camera angles
+        var increment = 2;
+        var targetAngle = this.#cameraRotationPosition * -45;
+        var difference = this.shortestAngleDifference(
+            targetAngle,
+            this.angle,
+            increment);
+        if (difference > 0){
+            this.angle += increment;
         }
-        //  set the camera positions
-        if (Math.abs(this.camera.position.x - this.#cameraTargetX) > 0.25 || cameraPositionChanged){
-            if (this.camera.position.x < this.#cameraTargetX){
-                this.camera.position.x += delta * this.cameraRotationAdjustment();
-            }
-            else if (this.camera.position.x > this.#cameraTargetX){
-                this.camera.position.x -= delta * this.cameraRotationAdjustment();
-            }
+        if (difference < 0){
+            this.angle -= increment;
         }
-        else{
-            this.camera.position.x = this.#cameraTargetX;
-        }
-        if (Math.abs(this.camera.position.z - this.#cameraTargetZ) > 0.25 || cameraPositionChanged){
-            if (this.camera.position.z < this.#cameraTargetZ){
-                this.camera.position.z += delta * this.cameraRotationAdjustment();
-            }
-            else if (this.camera.position.z > this.#cameraTargetZ){
-                this.camera.position.z -= delta * this.cameraRotationAdjustment();
-            }
-        }
-        else{
-            this.camera.position.z = this.#cameraTargetZ;
-        }
+
+        this.camera.position.x = this.target.position.x + Math.sin(this.angle / 180 * Math.PI) * this.#cameraDefaultYZ;
         this.camera.position.y = cameraY;
+        this.camera.position.z = this.target.position.z + Math.cos(this.angle / 180 * Math.PI) * this.#cameraDefaultYZ;
         this.camera.lookAt(
             new THREE.Vector3(
                 this.target.position.x, 
@@ -156,12 +98,19 @@ export class CameraSystem {
         this.distance = this.camera.position.distanceTo(this.target.position);
     }
     cameraRotationAdjustment(){
-        return 32 * (this.distance / 25);
+        return 32;
     }
     cameraZoomAdjustment(){
         return 16 * (this.distance / 50);
     }
     cameraRotationPosition(){
         return this.#cameraRotationPosition;
+    }
+    shortestAngleDifference(target, current, min = 2) {
+        var difference = Math.round((((target - current + 540) % 360) - 180) * 100) / 100;
+        if (Math.abs(difference) < min) {
+            difference = 0;
+        }
+        return difference;
     }
 }
