@@ -282,7 +282,7 @@ export class Path {
     this.cameraSystem.update(delta);
     this.input.update(delta)
     const consoleContainer = document.getElementById('console-container');
-    consoleContainer.style.transform = 'rotate(' + (this.cameraSystem.cameraRotationPosition() * -45) + 'deg)';
+    consoleContainer.style.transform = 'rotate(' + (this.cameraSystem.angle) + 'deg)';
     
     //  render all output
     this.renderer.render(this.scene, this.cameraSystem.camera);
