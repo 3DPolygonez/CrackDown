@@ -1,13 +1,24 @@
 import * as THREE from 'three';
 
 export class BuildingBlock {
-    constructor(x, z, width, height, depth, recessed, opacity, baseColor, isObstacle = true) {
+    constructor(
+        x, 
+        z, 
+        width, 
+        height, 
+        depth, 
+        recessed, 
+        opacity, 
+        baseColor, 
+        isObstacle = true,
+        y = 0) {
         this.x = x;
+        this.y = y;
         this.z = z;
         this.width = width;
         this.height = height;
         this.depth = depth;
-        this.isObstacle = isObstacle;
+        this.isObstacle = y == 0 ? isObstacle : false;
         this.group = new THREE.Group();
         
         const textureLoader = new THREE.TextureLoader();
@@ -90,6 +101,7 @@ export class BuildingBlock {
             this.group.add(box);
         }
         this.group.position.x = x;
+        this.group.position.y = y;
         this.group.position.z = z;
     }
     get3DObject(){

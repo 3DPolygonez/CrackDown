@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { Object } from './Object';
 import { ObjectDefinition } from './ObjectDefinition';
 import { AttachmentPoint } from '../AttachmentPoint';
-import { rotate } from 'three/tsl';
 
 export class ClipBoard extends Object{
     constructor(debugSystem, definition = {}){

@@ -3,6 +3,7 @@ body {
   overflow: hidden;
   background: black;
   font-family: calibri;
+    perspective: 800px;
 }
 
 canvas {
@@ -23,11 +24,10 @@ canvas {
 
 #console-container{
   position: fixed;
-  text-align: right;
   bottom: 5em;
   left: 5em;
   font-size: 2.5px;
-  
+  transform-style: preserve-3d;
 }
 
 #cam-container {

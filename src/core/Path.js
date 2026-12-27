@@ -117,70 +117,77 @@ export class Path {
       40,
       [
         new Wall(
-            "top wall", 
-            -20, -20, 
-            40, 1, 1),
+          "wall", 
+          -15, 0, 
+          11, 3, 1),
         new Wall(
-            "right wall", 
-            19, -20, 
-            1, 1, 40),
+          "alcove", 
+          -4, 0, 
+          3, 1, 1, 2),
         new Wall(
-            "bottom wall", 
-            -20, 19, 
-            40, 1, 1),
-        new Wall(
-            "left wall", 
-            -20, -19, 
-            1, 1, 38),
+          "wall", 
+          -1, 0, 
+          1, 3, 1),
 
-        new Room(
-            "main room TR", 
-            5, -15, 
-            10, 2, 10),
-        new Room(
-            "main room BL", 
-            -15, 5, 
-            10, 2, 10),
-        new Room(
-            "main room BR", 
-            5, 5, 
-            10, 2, 10),
+
+        new Wall(
+          "top wall", 
+          -20, -20, 
+          40, 1, 1),
+        new Wall(
+          "right wall", 
+          19, -20, 
+          1, 1, 40),
+        new Wall(
+          "bottom wall", 
+          -20, 19, 
+          40, 1, 1),
+        new Wall(
+          "left wall", 
+          -20, -19, 
+          1, 1, 38),
+
         new Grass(
-            "grass garden", 
-            -14, -15, 
-            8, 1),
-        new Grass(
-            "grass garden", 
-            -15, -14, 
-            1, 8),
-        new Grass(
-            "grass garden", 
-            -6, -14, 
-            1, 8),
-        new Grass(
-            "grass garden", 
-            -14, -6, 
-            8, 1),
-        new Grass(
-            "grass garden", 
-            -13, -13, 
-            6, 6),
+          "grass garden", 
+          -10, -9, 
+          5, 4),
         new Room(
-            "main room corner", 
-            -15, -15, 
-            1, 1, 1, false),
+          "main room TL", 
+          -10, -15, 
+          5, 1, 5),
         new Room(
-            "main room corner", 
-            -15, -6, 
-            1, 1, 1, false),
+          "main room TL", 
+          -15, -15, 
+          5, 2, 10),
         new Room(
-            "main room corner", 
-            -6, -15, 
-            1, 1, 1, false),
+          "main room TR", 
+          0, -15, 
+          15, 3, 16),
         new Room(
-            "main room corner", 
-            -6, -6, 
-            1, 1, 1, false),
+          "main room BL", 
+          -15, 5, 
+          10, 1, 10),
+        new Room(
+          "main room BR", 
+          5, 5, 
+          10, 1, 10),
+
+        new Wall(
+          "Step 4", 
+          -10, -10, 
+          1, 1, 1),
+        new Wall(
+          "Step 3", 
+          -9, -10, 
+          1, 0.75, 1),
+        new Wall(
+          "Step 2", 
+          -8, -10, 
+          1, 0.5, 1),
+        new Wall(
+          "Step 1", 
+          -7, -10, 
+          1, 0.25, 1),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
@@ -282,7 +289,7 @@ export class Path {
     this.cameraSystem.update(delta);
     this.input.update(delta)
     const consoleContainer = document.getElementById('console-container');
-    consoleContainer.style.transform = 'rotate(' + (this.cameraSystem.angle) + 'deg)';
+    consoleContainer.style.transform = 'rotateX(45deg) rotateZ(' + (this.cameraSystem.angle) + 'deg)';
     
     //  render all output
     this.renderer.render(this.scene, this.cameraSystem.camera);

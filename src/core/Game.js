@@ -117,7 +117,7 @@ export class Game {
         new Wall(
             "mid horiz window", 
             -15, 0, 
-            30, 2, 1),
+            30, 1, 1),
         new Wall(
             "mid vert wall", 
             0, -15, 
@@ -156,54 +156,47 @@ export class Game {
             -1, -12, 
             1, 0.25, 1),
 
+        new Grass(
+            "grass garden", 
+            -10, -9, 
+            5, 4),
+        new Room(
+          "main room TL", 
+          -10, -15, 
+          5, 1, 5),
+        new Room(
+          "main room TL", 
+          -15, -15, 
+          5, 2, 10),
         new Room(
             "main room TR", 
             5, -15, 
-            10, 10, 10),
+            10, 1, 10),
         new Room(
             "main room BL", 
             -15, 5, 
-            10, 4, 10),
+            10, 1, 10),
         new Room(
             "main room BR", 
             5, 5, 
-            10, 3, 10),
-        new Grass(
-            "grass garden", 
-            -14, -15, 
-            8, 1),
-        new Grass(
-            "grass garden", 
-            -15, -14, 
-            1, 8),
-        new Grass(
-            "grass garden", 
-            -6, -14, 
-            1, 8),
-        new Grass(
-            "grass garden", 
-            -14, -6, 
-            8, 1),
-        new Grass(
-            "grass garden", 
-            -13, -13, 
-            6, 6),
-        new Room(
-            "main room corner", 
-            -15, -15, 
-            1, 1, 1, false),
-        new Room(
-            "main room corner", 
-            -15, -6, 
-            1, 1, 1, false),
-        new Room(
-            "main room corner", 
-            -6, -15, 
-            1, 1, 1, false),
-        new Room(
-            "main room corner", 
-            -6, -6, 
-            1, 1, 1, false),
+            10, 1, 10),
+
+        new Wall(
+          "Step 4", 
+          -10, -10, 
+          1, 1, 1),
+        new Wall(
+          "Step 3", 
+          -9, -10, 
+          1, 0.75, 1),
+        new Wall(
+          "Step 2", 
+          -8, -10, 
+          1, 0.5, 1),
+        new Wall(
+          "Step 1", 
+          -7, -10, 
+          1, 0.25, 1),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
