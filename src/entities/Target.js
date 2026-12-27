@@ -7,4 +7,7 @@ export class Target{
     getPosition(){
         return this.position.getPoint();
     }
+    get3DObject(){
+        return null;
+    }
 }

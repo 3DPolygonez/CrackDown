@@ -58,7 +58,7 @@ export class Smg extends Object{
       // SPEED == ZERO?
       // this.mesh.rightForeArmGroup.rotation.x = 0;
       // this.mesh.rightForeArmGroup.rotateX(this.object.getAttachmentPoint().onUserGroupRotateX);
-      if (this.shootCooldown <= 0) {
+      if (this.shootCooldown <= 0 && target.get3DObject()) {
         let targetWorldPosition = new THREE.Vector3();
         let smgWorlPosition = new THREE.Vector3();
 
