@@ -5,7 +5,7 @@ export class HeadMovingAnimation extends BaseAnimation {
         super(mesh);
     }
     animate(angleX, angleY, angleZ) {
-        this.mesh.headGroup.rotation.y = 0;
+        this.mesh.headGroup.position.y = 0;
         this.mesh.headGroup.rotation.z = angleZ / 3; 
     }
 }

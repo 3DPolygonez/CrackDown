@@ -5,6 +5,8 @@ export class ChestMovingAnimation extends BaseAnimation {
         super(mesh);
     }
     animate(angleX, angleY, angleZ) {
+        this.mesh.chest.scale.y = 1;
+        this.mesh.chest.scale.x = 1;
         this.mesh.chest.rotation.z = angleZ / 2;
     }
 }

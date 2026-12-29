@@ -18,6 +18,7 @@ import { Grass } from "../entities/Grass";
 import { CameraSystem } from '../systems/CameraSystem';
 import { VisionSystem } from '../systems/VisionSystem';
 import { AttachmentSystem } from '../systems/AttachmentSystem';
+import { Soldier } from '../mesh/npc/Soldier';
 
 export class Game {
   constructor() {
@@ -86,11 +87,14 @@ export class Game {
       this.input,
       this.scene,
       this.bulletSystem.bullets,
-      this.blastSystem.blasts);
-    this.player1.group.position.x = -10;
-    this.player1.group.position.z = -10;
-    this.player1.group.visible = false;
-    this.scene.add(this.player1.get3DObject());
+      this.blastSystem.blasts,
+      new Soldier(
+        this.debugSystem, 
+        this.maxSpeed, 
+        { 
+          name: "Player 1"
+      }));
+    //this.scene.add(this.player1.get3DObject());
 
     this.player2 = new Player(
       "Player 2",
@@ -102,12 +106,18 @@ export class Game {
         right: 'KeyD',
         fire: 'Enter'
       },
-      5,
+      6,
       this.input,
       this.scene,
       this.bulletSystem.bullets,
-      this.blastSystem.blasts);
-    //this.scene.add(this.player2.get3DObject());
+      this.blastSystem.blasts,
+      new Soldier(
+        this.debugSystem, 
+        6, 
+        { 
+          name: "Player 2"
+      }));
+    // this.scene.add(this.player2.get3DObject());
 
     this.environmentSystem = new EnvironmentSystem(
       this.scene,
@@ -283,8 +293,8 @@ export class Game {
     }
 
     //  update all game components
-    this.player1.update(delta, this.cameraSystem.cameraRotationPosition());
-    this.player2.update(delta, this.cameraSystem.cameraRotationPosition());
+    // this.player1.update(delta, this.cameraSystem.cameraRotationPosition());
+    // this.player2.update(delta, this.cameraSystem.cameraRotationPosition());
     this.blastSystem.update(delta);
     this.bulletSystem.update(delta);
     this.enemySystem.update(delta);

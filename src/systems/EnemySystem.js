@@ -51,6 +51,9 @@ export class EnemySystem {
     this.enemies.splice(this.enemies.indexOf(enemy), 1);
   }
   spawnEnemy() {
+    if (this.enemies.length >= this.maxEnemies) {
+      return;
+    }
     const spawnPositions = [];
     if (!this.designMode) {
       if (this.enemies.length <= this.maxEnemies / 5 * 1){
@@ -95,14 +98,14 @@ export class EnemySystem {
       this.environmentSystem,
       this.attachmentSystem,
       this.designMode ? 
-        new Engineer(this.debugSystem, this.maxSpeed)
+        new Engineer(this.debugSystem, this.maxSpeed, { name: "NPC Engineer" })
         :
         [
-          new Engineer(this.debugSystem, this.maxSpeed), 
-          new OfficeWorker(this.debugSystem, this.maxSpeed), 
-          new Soldier(this.debugSystem, this.maxSpeed), 
-          new Security(this.debugSystem, 6),
-          new Scientist(this.debugSystem, this.maxSpeed)
+          new Engineer(this.debugSystem, this.maxSpeed, { name: "NPC Engineer" }), 
+          new OfficeWorker(this.debugSystem, this.maxSpeed, { name: "NPC OfficeWorker" }), 
+          new Soldier(this.debugSystem, this.maxSpeed, { name: "NPC Soldier" }), 
+          new Security(this.debugSystem, 6, { name: "NPC Security" }),
+          new Scientist(this.debugSystem, this.maxSpeed, { name: "NPC Scientist" })
         ][this.maxEnemies == 1 ? 3 : Math.floor(Math.random() * 5)]);
     enemy.setBaseSpeed(this.designMode ? 4 : [2, 4, 6][Math.floor(Math.random() * 3)]);
 

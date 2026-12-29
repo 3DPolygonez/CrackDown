@@ -3,55 +3,32 @@ import { Bullet } from './Bullet';
 import { Blast } from './Blast';
 
 export class Player {
-  constructor(name, color, controls, speed, input, scene, bullets, blasts) {
+  constructor(
+    name, 
+    color, 
+    controls, 
+    speed, 
+    input, 
+    scene, 
+    bullets, 
+    blasts,
+    mesh) {
     this.name = name;
     this.controls = controls;
     this.input = input;
     this.scene = scene;
     this.bullets = bullets;
     this.blasts = blasts;
-
-    const geometry = new THREE.BoxGeometry(1, 1, 1);
-    const material = new THREE.MeshPhongMaterial({ color });
-    this.group = new THREE.Group();
-    this.direction = new THREE.Vector3(1, 0, 0);
-    this.mesh = new THREE.Mesh(geometry, material);
-    this.mesh.castShadow = true;
-    this.mesh.receiveShadow = true;
-    this.mesh.position.y = 0;
     this.speed = speed;
     this.shootCooldown = 0;
-    this.group.add(this.mesh);
-
-    this.meshGun = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.50), material);
-    this.meshGun.castShadow = true;
-    this.meshGun.receiveShadow = true;
-    this.meshGun.position.z = 0.5;
-    this.meshGun.position.y = 0.25;
-    this.group.add(this.meshGun);
-
-    this.meshLeftTrack = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.8), material);
-    this.meshLeftTrack.castShadow = true;
-    this.meshLeftTrack.receiveShadow = true;
-    this.meshLeftTrack.position.x = 0.6;
-    this.meshLeftTrack.position.y = 0.1;
-    this.meshLeftTrack.position.z = 0;
-    this.group.add(this.meshLeftTrack);
-
-    this.meshRightTrack = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.8), material);
-    this.meshRightTrack.castShadow = true;
-    this.meshRightTrack.receiveShadow = true;
-    this.meshRightTrack.position.x = -0.6;
-    this.meshRightTrack.position.y = 0.1;
-    this.meshRightTrack.position.z = 0;
-    this.group.add(this.meshRightTrack);
-    this.group.scale.set(0.25, 0.25, 0.25);
+    this.direction = new THREE.Vector3(1, 0, 0);
+    this.mesh = mesh;
   }
   getPosition(){
-    return this.group.position;
+    return this.mesh.group.position;
   }
   get3DObject(){
-    return this.group;
+    return this.mesh.group;
   }
   update(delta, cameraRotationPosition) {
     const move = new THREE.Vector3();
@@ -245,11 +222,18 @@ export class Player {
 
     move.normalize();
 
-    this.group.position.add(
+    this.get3DObject().position.add(
       move.multiplyScalar(this.speed * delta)
     );
 
-    this.group.rotation.y = Math.atan2(this.direction.x, this.direction.z);
+    this.get3DObject().rotation.y = Math.atan2(this.direction.x, this.direction.z);
+
+    // update the mesh (arms and legs swinging)
+    this.mesh.update(
+      delta, 
+      move.x == 0 && move.z == 0 ? "Idle" : "Moving",
+      this.speed
+    );
 
     this.shootCooldown -= delta;
 

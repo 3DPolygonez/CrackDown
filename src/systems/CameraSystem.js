@@ -78,9 +78,9 @@ export class CameraSystem {
         }
 
         //  set the camera angles
-        var increment = 2;
+        var increment = Math.round(64 * delta);
         var targetAngle = this.#cameraRotationPosition * -45;
-        if (this.#cameraFollow){
+        if (this.#cameraFollow && this.target.name.startsWith("NPC")){
             targetAngle = this.target.rotation.y * (180 / Math.PI) + 180;
         }
         var difference = this.shortestAngleDifference(

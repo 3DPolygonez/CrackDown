@@ -173,6 +173,7 @@ export class Person {
         const material = new THREE.MeshPhongMaterial({ color: "#444444" });
 
         this.group = new THREE.Group();
+        this.group.name = definition.name;
         this.headGroup = new THREE.Group;
     
         this.head = new THREE.Mesh(

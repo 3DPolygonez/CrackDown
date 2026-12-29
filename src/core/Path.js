@@ -20,6 +20,7 @@ import { NodeSystem } from '../systems/NodeSystem';
 import { VisionSystem } from '../systems/VisionSystem';
 import { AttachmentSystem } from '../systems/AttachmentSystem';
 import { Target } from '../entities/Target';
+import { Soldier } from '../mesh/npc/Soldier';
 
 export class Path {
   constructor() {
@@ -89,28 +90,14 @@ export class Path {
       this.input,
       this.scene,
       this.bulletSystem.bullets,
-      this.blastSystem.blasts);
-    this.player1.group.position.x = -10;
-    this.player1.group.position.z = -10;
-    this.player1.group.visible = false;
-    this.scene.add(this.player1.get3DObject());
-
-    this.player2 = new Player(
-      "Player 2",
-      0x00ff00, 
-      {
-        up: 'KeyW',
-        down: 'KeyS',
-        left: 'KeyA',
-        right: 'KeyD',
-        fire: 'Enter'
-      },
-      5,
-      this.input,
-      this.scene,
-      this.bulletSystem.bullets,
-      this.blastSystem.blasts);
-    //this.scene.add(this.player2.get3DObject());
+      this.blastSystem.blasts,
+      new Soldier(
+        this.debugSystem, 
+        this.maxSpeed, 
+        { 
+          name: "Player 1"
+      }));
+    //this.scene.add(this.player1.get3DObject());
 
     this.environmentSystem = new EnvironmentSystem(
       this.scene,
@@ -287,8 +274,6 @@ export class Path {
     }
 
     //  update all game components
-    this.player1.update(delta, this.cameraSystem.cameraRotationPosition());
-    this.player2.update(delta, this.cameraSystem.cameraRotationPosition());
     this.blastSystem.update(delta);
     this.bulletSystem.update(delta);
     this.enemySystem.update(delta);
@@ -298,7 +283,7 @@ export class Path {
     this.cameraSystem.update(delta);
     this.input.update(delta)
     const consoleContainer = document.getElementById('console-container');
-    consoleContainer.style.transform = 'rotateX(45deg) rotateZ(' + (this.cameraSystem.angle) + 'deg)';
+    consoleContainer.style.transform = 'rotateX(50deg) rotateZ(' + (this.cameraSystem.angle) + 'deg)';
     
     //  render all output
     this.renderer.render(this.scene, this.cameraSystem.camera);

@@ -4,7 +4,14 @@ import { NodeSystem } from '../systems/NodeSystem';
 import { StateManager } from './managers/StateManager';
 
 export class Enemy {
-  constructor(scene, debugSystem, name, waypoints, environmentSystem, attachmentSystem, mesh) {
+  constructor(
+    scene, 
+    debugSystem, 
+    name, 
+    waypoints, 
+    environmentSystem, 
+    attachmentSystem, 
+    mesh) {
     this.scene = scene;
     this.name = name;
     this.waypointManager = new WaypointManager(waypoints, this);

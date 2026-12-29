@@ -26,7 +26,6 @@ import { Box } from '../mesh/object/Box';
 import { Smg } from '../mesh/object/Smg';
 import { ClipBoard } from '../mesh/object/ClipBoard';
 
-
 export class Character {
   constructor() {
     //  configure scene
@@ -94,10 +93,14 @@ export class Character {
       this.input,
       this.scene,
       this.bulletSystem.bullets,
-      this.blastSystem.blasts);
-    this.player1.group.position.x = -20;
-    this.player1.group.position.z = -20;
-    this.scene.add(this.player1.get3DObject());
+      this.blastSystem.blasts,
+      new Soldier(
+        this.debugSystem, 
+        this.maxSpeed, 
+        { 
+          name: "Player 1"
+      }));
+    //this.scene.add(this.player1.get3DObject());
 
     this.environmentSystem = new EnvironmentSystem(
       this.scene,
@@ -191,7 +194,6 @@ export class Character {
     }
 
     //  update all game components
-    this.player1.update(delta, this.cameraSystem.cameraRotationPosition());
     this.blastSystem.update(delta);
     this.bulletSystem.update(delta);
     this.enemySystem.update(delta);

@@ -2,6 +2,8 @@ import { property } from "three/tsl";
 
 export class PersonDefinition {
     constructor(properties = {}) {
+        this.name = properties.name || "Person";
+
         this.baseTexturePath = properties.baseTexturePath || "./resources/textures/person/soldier";
 
         this.includeHead = properties.includeHead != undefined ? properties.includeHead : false;
