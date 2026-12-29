@@ -2,18 +2,21 @@ import * as THREE from 'three';
 
 export class CameraSystem {
     #cameraRotationPosition;
-    #cameraDefaultX;
     #cameraDefaultYZ;
     #minZoom;
     #maxZoom;
+    #panDownOnZoom;
+    #cameraFollow;
     constructor(
         controls,
         renderer,
         input, 
         target, 
         cameraDefaultYZ,
-        minZoom = 2,
-        maxZoom = 25){
+        minZoom = 3,
+        maxZoom = 25,
+        panDownOnZoom = true,
+        cameraFollow = true){
         this.distance = 0;
         this.controls = controls;
         this.renderer = renderer;
@@ -21,7 +24,9 @@ export class CameraSystem {
         this.target = target;
         this.#cameraDefaultYZ = cameraDefaultYZ;
         this.#minZoom = minZoom;
+        this.#panDownOnZoom = panDownOnZoom;
         this.#maxZoom = maxZoom;
+        this.#cameraFollow = cameraFollow;
         this.#cameraRotationPosition = 0;
         this.camera = new THREE.PerspectiveCamera(
             45,
@@ -39,7 +44,6 @@ export class CameraSystem {
     }
     update(delta) {
         let cameraY = this.#cameraDefaultYZ;
-        let cameraDiagonalOffset = 0;
         //  determine camera direction (prevCameraPosition and nextCameraPosition)
         let lastKey = this.input.lastKey();
         let cameraPositionChanged = false;
@@ -88,7 +92,7 @@ export class CameraSystem {
         }
 
         this.camera.position.x = this.target.position.x + Math.sin(this.angle / 180 * Math.PI) * this.#cameraDefaultYZ;
-        this.camera.position.y = cameraY;
+        this.camera.position.y = this.#panDownOnZoom ? (0.75 + cameraY * (this.distance / this.#maxZoom <= 1 ? this.distance / this.#maxZoom : 1)) : cameraY;
         this.camera.position.z = this.target.position.z + Math.cos(this.angle / 180 * Math.PI) * this.#cameraDefaultYZ;
         this.camera.lookAt(
             new THREE.Vector3(
@@ -96,12 +100,18 @@ export class CameraSystem {
                 0, 
                 this.target.position.z));
         this.distance = this.camera.position.distanceTo(this.target.position);
+        if (this.#cameraFollow){
+            let targetRotationPosition = this.targetRotationPosition();
+            if (targetRotationPosition != -1){
+                this.#cameraRotationPosition = targetRotationPosition;
+            }
+        }
     }
     cameraRotationAdjustment(){
         return 32;
     }
     cameraZoomAdjustment(){
-        return 16 * (this.distance / 50);
+        return this.#panDownOnZoom ? 8 : 4;
     }
     cameraRotationPosition(){
         return this.#cameraRotationPosition;
@@ -112,5 +122,20 @@ export class CameraSystem {
             difference = 0;
         }
         return difference;
+    }
+    targetRotationPosition(){
+        let targetRotation = Math.round(this.target.rotation.y * 100) / 100;
+        switch(true) {
+            case targetRotation == 0://S
+                return 4;//N
+            case targetRotation == 1.57://E
+                return 2;//E
+            case targetRotation == 3.14://N
+                return 0;//S
+            case targetRotation == -1.57://N
+                return 6;//W
+            default:
+                return -1;
+        }
     }
 }

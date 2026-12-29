@@ -163,7 +163,7 @@ export class Game {
         new Room(
           "main room TL", 
           -10, -15, 
-          5, 1, 5),
+          5, 1, 5, false),
         new Room(
           "main room TL", 
           -15, -15, 

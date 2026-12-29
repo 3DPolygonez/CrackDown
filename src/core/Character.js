@@ -144,7 +144,9 @@ export class Character {
       this.enemySystem.enemies[0].get3DObject(),
       4,
       2,
-      4);
+      4,
+      false,
+      false);
     this.enemySystem.enemies[0].setMesh(
       new Engineer(
           this.debugSystem, 

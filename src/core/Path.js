@@ -35,6 +35,7 @@ export class Path {
       window.innerHeight
     );
     this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     document.body.appendChild(this.renderer.domElement);
 
     //  configure scene lights
@@ -123,10 +124,18 @@ export class Path {
         new Wall(
           "alcove", 
           -4, 0, 
-          3, 1, 1, 2),
+          3, 1, 6, 2),
         new Wall(
           "wall", 
           -1, 0, 
+          1, 3, 1),
+        new Wall(
+          "wall", 
+          -5, 5, 
+          1, 3, 1),
+        new Wall(
+          "wall", 
+          -1, 5, 
           1, 3, 1),
 
 
@@ -169,8 +178,8 @@ export class Path {
           10, 1, 10),
         new Room(
           "main room BR", 
-          5, 5, 
-          10, 1, 10),
+          0, 5, 
+          15, 1, 10),
 
         new Wall(
           "Step 4", 

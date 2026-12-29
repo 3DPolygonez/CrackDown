@@ -24,6 +24,5 @@ export class InteractiveBlock {
         return this.#group;
     }
     update(delta) {
-
     }
 }
