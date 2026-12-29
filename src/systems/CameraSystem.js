@@ -80,6 +80,9 @@ export class CameraSystem {
         //  set the camera angles
         var increment = 2;
         var targetAngle = this.#cameraRotationPosition * -45;
+        if (this.#cameraFollow){
+            targetAngle = this.target.rotation.y * (180 / Math.PI) + 180;
+        }
         var difference = this.shortestAngleDifference(
             targetAngle,
             this.angle,
@@ -100,12 +103,6 @@ export class CameraSystem {
                 0, 
                 this.target.position.z));
         this.distance = this.camera.position.distanceTo(this.target.position);
-        if (this.#cameraFollow){
-            let targetRotationPosition = this.targetRotationPosition();
-            if (targetRotationPosition != -1){
-                this.#cameraRotationPosition = targetRotationPosition;
-            }
-        }
     }
     cameraRotationAdjustment(){
         return 32;
@@ -122,20 +119,5 @@ export class CameraSystem {
             difference = 0;
         }
         return difference;
-    }
-    targetRotationPosition(){
-        let targetRotation = Math.round(this.target.rotation.y * 100) / 100;
-        switch(true) {
-            case targetRotation == 0://S
-                return 4;//N
-            case targetRotation == 1.57://E
-                return 2;//E
-            case targetRotation == 3.14://N
-                return 0;//S
-            case targetRotation == -1.57://N
-                return 6;//W
-            default:
-                return -1;
-        }
     }
 }
