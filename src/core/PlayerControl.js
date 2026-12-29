@@ -76,12 +76,11 @@ export class PlayerControl {
 
     this.player1 = new Player(
       "Player 1",
-      0x00aaff, 
       {
-        up: 'ArrowUp',
-        down: 'ArrowDown',
-        left: 'ArrowLeft',
-        right: 'ArrowRight',
+        up: 'KeyW',
+        down: 'KeyX',
+        left: 'KeyQ',
+        right: 'KeyE',
         fire: 'Space',
       },
       6,
@@ -95,16 +94,16 @@ export class PlayerControl {
         { 
           name: "Player 1"
       }));
+    this.player1.get3DObject().position.set(8, 0, 0);
     this.scene.add(this.player1.get3DObject());
 
     this.player2 = new Player(
       "Player 2",
-      0x00ff00, 
       {
-        up: 'KeyW',
-        down: 'KeyS',
-        left: 'KeyA',
-        right: 'KeyD',
+        up: 'ArrowUp',
+        down: 'ArrowDown',
+        left: 'ArrowLeft',
+        right: 'ArrowRight',
         fire: 'Enter'
       },
       6,
@@ -118,30 +117,30 @@ export class PlayerControl {
         { 
           name: "Player 2"
       }));
-    this.player2.get3DObject().position.set(1, 0, 1);
+    this.player2.get3DObject().position.set(10, 0, 0);
     this.scene.add(this.player2.get3DObject());
 
     this.environmentSystem = new EnvironmentSystem(
       this.scene,
-      100,
-      100,
+      40,
+      40,
       [
         new Wall(
             "top wall", 
-            -50, -50, 
-            100, 1, 1),
+            -20, -20, 
+            40, 1, 1),
         new Wall(
             "right wall", 
-            49, -50, 
-            1, 1, 100),
+            19, -20, 
+            1, 1, 40),
         new Wall(
             "bottom wall", 
-            -50, 49, 
-            100, 1, 1),
+            -20, 19, 
+            40, 1, 1),
         new Wall(
             "left wall", 
-            -50, -50, 
-            1, 1, 100),
+            -20, -20, 
+            1, 1, 40),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
@@ -149,7 +148,7 @@ export class PlayerControl {
     this.enemySystem = new EnemySystem(
       this.debugSystem,
       this.scene,
-      40,
+      0,
       [this.player1, this.player2],
       this.bulletSystem,
       this.blastSystem.blasts,

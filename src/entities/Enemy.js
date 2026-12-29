@@ -237,6 +237,9 @@ export class Enemy {
         // Accelerate to max speed
         if (this.speed < this.maxSpeed) {
           this.speed += delta * this.maxSpeed;
+          if (this.speed > this.maxSpeed){
+            this.speed = this.maxSpeed;
+          }
         }
         // move towards the next waypoint
         this.direction = new THREE.Vector3()
