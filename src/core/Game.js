@@ -42,9 +42,9 @@ export class Game {
       1);
     // position of light must be off the page so that the 
     // shadow camera frustrum covers the page
-    light.position.set(20, 20, -20);
+    light.position.set(15, 20, -10);
     light.castShadow = true;
-    const d = 50;
+    const d = 30;
     light.shadow.camera.left = -d;
     light.shadow.camera.right = d;
     light.shadow.camera.top = d;

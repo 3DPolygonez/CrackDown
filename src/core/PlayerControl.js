@@ -43,9 +43,9 @@ export class PlayerControl {
       1);
     // position of light must be off the page so that the 
     // shadow camera frustrum covers the page
-    light.position.set(20, 20, -20);
+    light.position.set(15, 20, -10);
     light.castShadow = true;
-    const d = 50;
+    const d = 30;
     light.shadow.camera.left = -d;
     light.shadow.camera.right = d;
     light.shadow.camera.top = d;
@@ -94,7 +94,7 @@ export class PlayerControl {
         { 
           name: "Player 1"
       }));
-    this.player1.get3DObject().position.set(8, 0, 0);
+    this.player1.get3DObject().position.set(0, 0, 0);
     this.scene.add(this.player1.get3DObject());
 
     this.player2 = new Player(
@@ -117,7 +117,7 @@ export class PlayerControl {
         { 
           name: "Player 2"
       }));
-    this.player2.get3DObject().position.set(10, 0, 0);
+    this.player2.get3DObject().position.set(-1, 0, -1);
     this.scene.add(this.player2.get3DObject());
 
     this.environmentSystem = new EnvironmentSystem(
@@ -148,7 +148,7 @@ export class PlayerControl {
     this.enemySystem = new EnemySystem(
       this.debugSystem,
       this.scene,
-      0,
+      40,
       [this.player1, this.player2],
       this.bulletSystem,
       this.blastSystem.blasts,
@@ -190,7 +190,9 @@ export class PlayerControl {
     map.wrapT = THREE.RepeatWrapping;
     map.repeat.set(this.environmentSystem.width, this.environmentSystem.depth);
     const floor = new THREE.Mesh(
-        new THREE.PlaneGeometry(this.environmentSystem.width, this.environmentSystem.depth),
+        new THREE.PlaneGeometry(
+          this.environmentSystem.width, 
+          this.environmentSystem.depth),
         new THREE.MeshStandardMaterial({
           map: map
         })

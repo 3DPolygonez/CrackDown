@@ -135,7 +135,13 @@ export class Enemy {
   }
   setSpeed(speed){
     this.maxSpeed = speed;
-    this.mesh.maxSpeed = this.maxSpeed;
+    this.speed = speed;
+    if (speed != 0){
+      this.mesh.maxSpeed = this.maxSpeed;
+    }
+    else{
+      this.mesh.maxSpeed = this.baseMaxSpeed;
+    }
   }
   setObject(object){
     this.object = object;
@@ -203,7 +209,7 @@ export class Enemy {
     this.waypointManager.setPriorityWaypoints(nodeSystem.getSimplifiedPathWaypoints()); 
   }
   animationState(){
-    return this.pauseTime < this.pauseDuration === true || this.fsm.current.name === "LOOK" ? "Idle" : (this.turning() ? "Turning" : "Moving");
+    return this.speed == 0 || this.fsm.current.name === "LOOK" ? "Idle" : (this.turning() ? "Turning" : "Moving");
   }
   targetY(){
     return Math.atan2(

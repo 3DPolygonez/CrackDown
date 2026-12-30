@@ -45,9 +45,9 @@ export class Path {
       1);
     // position of light must be off the page so that the 
     // shadow camera frustrum covers the page
-    light.position.set(20, 20, -20);
+    light.position.set(15, 20, -10);
     light.castShadow = true;
-    const d = 50;
+    const d = 30;
     light.shadow.camera.left = -d;
     light.shadow.camera.right = d;
     light.shadow.camera.top = d;
@@ -145,11 +145,11 @@ export class Path {
 
         new Grass(
           "grass garden", 
-          -10, -9, 
+          -10, -15, 
           5, 4),
         new Room(
           "main room TL", 
-          -10, -15, 
+          -10, -10, 
           5, 1, 5),
         new Room(
           "main room TL", 
@@ -170,19 +170,19 @@ export class Path {
 
         new Wall(
           "Step 4", 
-          -10, -10, 
+          -10, -11, 
           1, 1, 1),
         new Wall(
           "Step 3", 
-          -9, -10, 
+          -9, -11, 
           1, 0.75, 1),
         new Wall(
           "Step 2", 
-          -8, -10, 
+          -8, -11, 
           1, 0.5, 1),
         new Wall(
           "Step 1", 
-          -7, -10, 
+          -7, -11, 
           1, 0.25, 1),
     ]);
 
