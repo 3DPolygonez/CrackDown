@@ -216,10 +216,10 @@ export class Input {
       }, { passive: false });
 
       trackerMovement.addEventListener('touchend', (e) => {
-        this.keys["ArrowUp"] = false;
-        this.keys["ArrowDown"] = false;
-        this.keys["ArrowLeft"] = false;
-        this.keys["ArrowRight"] = false;
+        this.keys["KeyW"] = false;
+        this.keys["KeyX"] = false;
+        this.keys["KeyQ"] = false;
+        this.keys["KeyE"] = false;
         let transform = `translate(0px, 0px)`;
         document.getElementById("movement-knob").style.transform = transform;
       }, { passive: false });
@@ -309,11 +309,11 @@ export class Input {
     if (Math.abs(diffX) < Math.abs(diffY)) {
       if (Math.abs(diffY) > this.swipeThreshold) {
         if (diffY > 0) {
-          this.keys["ArrowDown"] = true;
-          this.keys["ArrowUp"] = false;
+          this.keys["KeyX"] = true;
+          this.keys["KeyW"] = false;
         } else {
-          this.keys["ArrowUp"] = true;
-          this.keys["ArrowDown"] = false;
+          this.keys["KeyW"] = true;
+          this.keys["KeyX"] = false;
         }
       }
     }
@@ -326,11 +326,11 @@ export class Input {
     if (Math.abs(diffX) > Math.abs(diffY)) {
       if (Math.abs(diffX) > this.swipeThreshold) {
         if (diffX > 0) {
-          this.keys["ArrowRight"] = true;
-          this.keys["ArrowLeft"] = false;
+          this.keys["KeyE"] = true;
+          this.keys["KeyQ"] = false;
         } else {
-          this.keys["ArrowLeft"] = true;
-          this.keys["ArrowRight"] = false;
+          this.keys["KeyQ"] = true;
+          this.keys["KeyE"] = false;
         }
       }
     }
