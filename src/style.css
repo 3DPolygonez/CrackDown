@@ -10,18 +10,6 @@ canvas {
   display: block;
 }
 
-#dpad-container {
-  position: fixed;
-  bottom: 10px;
-  right: 10px;
-  display: grid;
-  grid-template-columns: repeat(3, 50px);
-  grid-template-rows: repeat(3, 50px);
-  gap: 5px;
-  z-index: 100;
-  touch-action: none; /* Prevents zooming/scrolling on touch */
-}
-
 #console-container{
   position: fixed;
   bottom: 5em;
@@ -32,29 +20,37 @@ canvas {
 
 #cam-container {
   position: fixed;
-  top: 20px;
-  left: 10px;
-  display: grid;
-  grid-template-columns: repeat(3, 50px);
-  grid-template-rows: repeat(3, 50px);
-  gap: 5px;
-  z-index: 100;
+  top: 0.5em;
+  right: 0.5em;
   touch-action: none; /* Prevents zooming/scrolling on touch */
 }
 #character-control-container {
   position: fixed;
-  top: 35px;
-  left: 10px;
+  top: 3em;
+  left: 1em;
   width: 50%;
   max-width: 200px
+}
+#character-control-result {
+  position: fixed;
+  top: 3em;
+  right: 1em;
+  line-height: 0.5em;
+}
+#character-control-result label {
+  color: orange;
+  font-size: 0.5em;
+  line-height: 0.5em;
 }
 h1 {
   position: absolute;
   color: rgba(255, 255, 255 , 0.25);
   font-size: 1.25em;
   line-height: 0.5em;
-  top: 0em;
-  left: 10px;
+  padding: 0 0 0 0;
+  margin: 0 0 0 0;
+  top: 1em;
+  left: 0.8em;
   text-align: left;
   filter: drop-shadow(4px 4px 8px rgba(0, 0, 0 , 0.5));
   font-family: Arial, Helvetica, sans-serif;
@@ -64,17 +60,6 @@ h1 a{
   color: rgba(255, 255, 255 , 0.25);
   text-decoration: none;
   font-size: 0.5em;
-}
-#character-control-result {
-  position: fixed;
-  top: 35px;
-  right: 10px;
-  line-height: 0.5em;
-}
-#character-control-result label {
-  color: orange;
-  font-size: 0.5em;
-  line-height: 0.5em;
 }
 select {
   width: 100%
