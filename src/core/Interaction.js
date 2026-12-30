@@ -94,7 +94,7 @@ export class Interaction {
         { 
           name: "Player 1"
       }));
-    this.player1.get3DObject().position.set(0, 0, 0);
+    this.player1.get3DObject().position.set(2, 0, 2);
     this.scene.add(this.player1.get3DObject());
 
     this.player2 = new Player(
@@ -122,25 +122,30 @@ export class Interaction {
 
     this.environmentSystem = new EnvironmentSystem(
       this.scene,
-      40,
-      40,
+      10,
+      10,
       [
         new Wall(
             "top wall", 
-            -20, -20, 
-            40, 1, 1),
+            -5, -5, 
+            10, 1, 1),
         new Wall(
             "right wall", 
-            19, -20, 
-            1, 1, 40),
+            4, -5, 
+            1, 1, 10),
         new Wall(
             "bottom wall", 
-            -20, 19, 
-            40, 1, 1),
+            -5, 4, 
+            10, 1, 1),
         new Wall(
             "left wall", 
-            -20, -20, 
-            1, 1, 40),
+            -5, -5, 
+            1, 1, 10),
+
+        new Room(
+          "central room", 
+          -1, -1, 
+          2, 1, 2, false),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);
