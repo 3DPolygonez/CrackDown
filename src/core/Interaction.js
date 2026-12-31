@@ -146,6 +146,19 @@ export class Interaction {
           "central room", 
           -1, -1, 
           2, 1, 2, false),
+
+        new Wall(
+            "Step 3", 
+            3, -4, 
+            1, 0.75, 1),
+        new Wall(
+            "Step 2", 
+            3, -3, 
+            1, 0.5, 1),
+        new Wall(
+            "Step 1", 
+            3, -2, 
+            1, 0.25, 1),
     ]);
 
     this.attachmentSystem = new AttachmentSystem(this.debugSystem);

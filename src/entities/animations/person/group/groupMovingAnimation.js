@@ -8,12 +8,12 @@ export class GroupMovingAnimation extends BaseAnimation {
     animate(angleX, angleY, angleZ, swingSpeed, speed, delta) {
         if (swingSpeed == 0){
             this.walkCycle = 0;
-            this.mesh.group.position.y = 0;
+            this.mesh.modelGroup.position.y = 0;
         }
         else{
-            const bounceHeight = 0.02 * speed;
+            const bounceHeight = speed;
             const bounce = Math.abs(Math.sin(this.walkCycle));
-            this.mesh.group.position.y = bounce * bounceHeight - bounceHeight / 2.5;
+            this.mesh.modelGroup.position.y = bounce * bounceHeight - bounceHeight / 2.5;
             this.walkCycle += swingSpeed * delta;
         }
     }

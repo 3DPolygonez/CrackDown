@@ -4,7 +4,7 @@ export class GroupIdleAnimation extends BaseAnimation {
     constructor(mesh) {
         super(mesh);
     }
-    animate(angleX, angleY, angleZ) {
-        this.mesh.group.position.y = 0;
+    animate(angleX, angleY, angleZ, swingSpeed, speed, delta) {
+        this.mesh.modelGroup.position.y = 0;
     }
 }

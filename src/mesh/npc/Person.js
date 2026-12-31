@@ -174,6 +174,8 @@ export class Person {
 
         this.group = new THREE.Group();
         this.group.name = definition.name;
+
+        this.modelGroup = new THREE.Group();
         this.headGroup = new THREE.Group;
     
         this.head = new THREE.Mesh(
@@ -228,7 +230,7 @@ export class Person {
         this.chest.castShadow = true;
         this.chest.receiveShadow = true;
         this.chest.visible = definition.includeChest;
-        this.group.add(this.chest);
+        this.modelGroup.add(this.chest);
     
         this.waist = new THREE.Mesh(
           new THREE.BoxGeometry(definition.waistWidth, definition.waistHeight, definition.waistDepth), waistMaterial);
@@ -237,7 +239,7 @@ export class Person {
         this.waist.castShadow = true;
         this.waist.receiveShadow = true;
         this.waist.visible = definition.includeWaist;
-        this.group.add(this.waist);
+        this.modelGroup.add(this.waist);
     
         /*
             right arm
@@ -348,7 +350,7 @@ export class Person {
         this.rightLeg.visible = definition.includeRightLeg;
         this.rightLeg.geometry.translate(0, -definition.rightLegHeight / 2 - 1, 0);
         this.rightLeg.rotateZ(Math.PI / 32); // Slightly rotate the right leg for a more natural stance
-        this.group.add(this.rightLeg);
+        this.modelGroup.add(this.rightLeg);
     
         this.leftLeg = new THREE.Mesh(
           new THREE.BoxGeometry(definition.leftLegWidth, definition.leftLegHeight, definition.leftLegDepth), leftLegMaterial);
@@ -360,7 +362,7 @@ export class Person {
         this.leftLeg.visible = definition.includeLeftLeg;
         this.leftLeg.geometry.translate(0, -definition.leftLegHeight / 2 - 1, 0);
         this.leftLeg.rotateZ(-Math.PI / 32); // Slightly rotate the left leg for a more natural stance
-        this.group.add(this.leftLeg);
+        this.modelGroup.add(this.leftLeg);
     
         this.backpack = new THREE.Mesh(
           new THREE.BoxGeometry(10, 8, 6), material);
@@ -369,7 +371,7 @@ export class Person {
         this.backpack.castShadow = true;
         this.backpack.receiveShadow = true;
         this.backpack.visible = definition.includeBackpack;
-        this.group.add(this.backpack);
+        this.modelGroup.add(this.backpack);
 
         this.detectionState = new THREE.Mesh(
           new THREE.SphereGeometry(6),
@@ -389,11 +391,12 @@ export class Person {
         //     definition.leftArmWidth + definition.chestWidth + definition.rightArmWidth, 
         //     1, 
         //     definition.chestDepth), material);
-        // this.group.add(this.surface);
+        // this.modelGroup.add(this.surface);
 
-        this.group.add(this.headGroup);
-        this.group.add(this.rightArmGroup);
-        this.group.add(this.leftArmGroup);
+        this.modelGroup.add(this.headGroup);
+        this.modelGroup.add(this.rightArmGroup);
+        this.modelGroup.add(this.leftArmGroup);
+        this.group.add(this.modelGroup);
 
         this.group.scale.x = definition.scale;
         this.group.scale.y = definition.scale;

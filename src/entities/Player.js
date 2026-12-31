@@ -22,7 +22,7 @@ export class Player {
     this.shootCooldown = 0;
     this.direction = new THREE.Vector3(0, 0, 0);
     this.mesh = mesh;
-    this.move = new THREE.Vector3();
+    this.move = new THREE.Vector3(0, 0, 0);
   }
   getPosition(){
     return this.mesh.group.position;
