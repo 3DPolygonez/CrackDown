@@ -132,6 +132,7 @@ export class Enemy {
     this.baseMaxSpeed = speed;
     this.maxSpeed = this.baseMaxSpeed;
     this.mesh.maxSpeed = this.baseMaxSpeed;
+    this.pauseDuration = this.maxSpeed == 2 ? 2 : (this.maxSpeed == 4 ? 1 : 0);
   }
   setSpeed(speed){
     this.maxSpeed = speed;
